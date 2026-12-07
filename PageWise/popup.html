@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PageWise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="currentColor" fill-opacity="0.18"/>
+            <path d="M14 3v4a1 1 0 0 0 1 1h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8.5 12h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M16.5 16.5l.7 1.4 1.55.22-1.12 1.1.26 1.54-1.39-.73-1.39.73.27-1.54-1.13-1.1 1.56-.22.69-1.4Z" fill="#F2C94C"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">PageWise</div>
+          <div class="brand-tagline">Read less. Understand more.</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3c.2 0 .4 0 .6.02A7 7 0 0 0 21 12.17c0 .21.01.41 0 .62Z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="tabs" aria-label="Main tabs">
+      <button class="tab active" data-tab="home">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="tab" data-tab="summary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        <span>Summary</span>
+      </button>
+      <button class="tab" data-tab="notes">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Notes</span>
+      </button>
+      <button class="tab" data-tab="history">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span>History</span>
+      </button>
+    </nav>
+
+    <!-- Main content -->
+    <main class="main">
+      <!-- HOME TAB -->
+      <section class="tab-panel active" id="tab-home">
+        <div class="page-card">
+          <div class="page-card-label">Current page</div>
+          <div class="page-title" id="currentPageTitle">Detecting page...</div>
+          <div class="page-url" id="currentPageUrl">—</div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-label">Summary length</div>
+          <div class="segmented" id="lengthSelector">
+            <button class="segmented-btn" data-length="short">Short</button>
+            <button class="segmented-btn active" data-length="medium">Medium</button>
+            <button class="segmented-btn" data-length="detailed">Detailed</button>
+          </div>
+        </div>
+
+        <button class="primary-btn" id="summarizeBtn">
+          <span class="btn-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 4.3L18 9l-4.1 1.7L12 15l-1.9-4.3L6 9l4.1-1.7L12 3Z"/><path d="M19 15l.9 2 .1.1 2 .9-2 .9-.1.1-.9 2-.9-2-.1-.1-2-.9 2-.9.1-.1.9-2Z"/></svg>
+          </span>
+          <span class="btn-text">Summarize this page</span>
+        </button>
+
+        <p class="helper-note" id="homeHelperNote">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px; flex-shrink:0;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span>Summaries are generated locally on your device using text analysis. No data leaves your browser.</span>
+        </p>
+
+        <div class="stats-grid" id="homeStats">
+          <div class="stat-card">
+            <div class="stat-value" id="statWords">—</div>
+            <div class="stat-label">Words on page</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statReadTime">—</div>
+            <div class="stat-label">Original read</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statReduced">—</div>
+            <div class="stat-label">Condensed to</div>
+          </div>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-icon" aria-hidden="true">💡</div>
+          <div class="tip-text">
+            <strong>Tip:</strong> For best results, use PageWise on articles, blog posts, documentation, or research pages.
+          </div>
+        </div>
+      </section>
+
+      <!-- SUMMARY TAB -->
+      <section class="tab-panel" id="tab-summary">
+        <div id="summaryEmpty" class="empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
+          </div>
+          <h3>No summary yet</h3>
+          <p>Go to <strong>Home</strong> and click <strong>Summarize this page</strong> to generate a quick summary.</p>
+          <button class="secondary-btn" id="goHomeFromSummary">Go to Home</button>
+        </div>
+
+        <div id="summaryContent" class="summary-content hidden">
+          <div class="summary-header">
+            <div class="summary-header-top">
+              <div class="summary-page-title" id="summaryPageTitle">Page title</div>
+              <span class="pill" id="summaryLengthPill">Medium</span>
+            </div>
+            <a class="summary-page-url" id="summaryPageUrl" href="#" target="_blank" rel="noopener noreferrer">—</a>
+            <div class="summary-meta-row">
+              <span class="meta-chip" id="metaOriginal">0 words</span>
+              <span class="meta-arrow" aria-hidden="true">→</span>
+              <span class="meta-chip meta-chip-accent" id="metaSummary">0 words</span>
+              <span class="meta-chip meta-chip-muted" id="metaReduction">0% shorter</span>
+            </div>
+          </div>
+
+          <div class="summary-block">
+            <div class="block-header">
+              <h3 class="block-title">
+                <span class="block-title-icon" aria-hidden="true">✦</span>
+                Summary
+              </h3>
+              <button class="ghost-btn" id="copySummaryBtn" title="Copy summary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <div class="summary-text" id="summaryText"></div>
+          </div>
+
+          <div class="summary-block">
+            <div class="block-header">
+              <h3 class="block-title">
+                <span class="block-title-icon" aria-hidden="true">◆</span>
+                Key points
+              </h3>
+              <button class="ghost-btn" id="copyPointsBtn" title="Copy key points">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <ul class="key-points" id="keyPointsList"></ul>
+          </div>
+
+          <div class="summary-block" id="keywordsBlock">
+            <div class="block-header">
+              <h3 class="block-title">
+                <span class="block-title-icon" aria-hidden="true">#</span>
+                Keywords
+              </h3>
+            </div>
+            <div class="keywords" id="keywordsList"></div>
+          </div>
+
+          <div class="summary-actions">
+            <button class="primary-btn primary-btn-small" id="saveSummaryNoteBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+              <span>Save as note</span>
+            </button>
+            <button class="secondary-btn secondary-btn-small" id="resummarizeBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>Re-summarize</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOTES TAB -->
+      <section class="tab-panel" id="tab-notes">
+        <div class="section-block">
+          <div class="section-label-row">
+            <div class="section-label">Add a note</div>
+            <span class="section-label-hint" id="noteCharCount">0 / 1000</span>
+          </div>
+          <textarea class="note-input" id="noteInput" placeholder="Write a note about this page, or save a summary from the Summary tab..." maxlength="1000" rows="4"></textarea>
+          <div class="note-compose-actions">
+            <div class="note-source-hint" id="noteSourceHint">Note will be linked to the current page.</div>
+            <button class="primary-btn primary-btn-small" id="addNoteBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Add note</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-label-row">
+            <div class="section-label">Saved notes</div>
+            <div class="section-actions">
+              <button class="ghost-btn ghost-btn-danger" id="clearNotesBtn" title="Delete all notes">Clear all</button>
+            </div>
+          </div>
+          <div class="search-wrap">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" class="search-input" id="notesSearch" placeholder="Search notes..." />
+          </div>
+          <div id="notesList" class="notes-list"></div>
+          <div id="notesEmpty" class="empty-state empty-state-compact">
+            <div class="empty-icon small" aria-hidden="true">📝</div>
+            <p>No notes saved yet. Add your first note above.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTORY TAB -->
+      <section class="tab-panel" id="tab-history">
+        <div class="section-block">
+          <div class="section-label-row">
+            <div class="section-label">Summary history</div>
+            <div class="section-actions">
+              <button class="ghost-btn ghost-btn-danger" id="clearHistoryBtn" title="Clear history">Clear all</button>
+            </div>
+          </div>
+          <div class="search-wrap">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" class="search-input" id="historySearch" placeholder="Search history..." />
+          </div>
+          <div id="historyList" class="history-list"></div>
+          <div id="historyEmpty" class="empty-state empty-state-compact">
+            <div class="empty-icon small" aria-hidden="true">🕘</div>
+            <p>No summaries yet. Summaries you generate will appear here.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
